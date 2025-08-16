@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to AI Restaurant</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            border: none;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+        
+        .cta-button {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin: 10px;
+        }
+        
+        .cta-button:hover {
+            transform: scale(1.05);
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .stats-section {
+            background: #f8f9fa;
+            padding: 60px 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .menu-preview {
+            background: white;
+            padding: 60px 0;
+        }
+        
+        .menu-item-preview {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 10px 0;
+            text-align: center;
+        }
+        
+        .ai-badge {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            margin-left: 10px;
+        }
+        
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="display-3 mb-4">
+                <i class="fas fa-utensils me-3"></i>
+                Welcome to AI Restaurant
+            </h1>
+            <p class="lead mb-4">Experience the future of dining with AI-powered recommendations and personalized service</p>
+            <div class="mb-4">
+                <a href="/menu" class="cta-button">
+                    <i class="fas fa-utensils me-2"></i>
+                    View Menu
+                </a>
+                <a href="/my-bill" class="cta-button" style="background: linear-gradient(45deg, #ffb347, #ffcc33);">
+                    <i class="fas fa-receipt me-2"></i>
+                    View My Bill
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Why Choose AI Restaurant?</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4>AI-Powered Recommendations</h4>
+                        <p>Get personalized food suggestions based on your preferences and ordering history using advanced machine learning.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h4>Smart Analytics</h4>
+                        <p>Discover trending dishes and popular combinations with our intelligent analytics dashboard.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h4>Personalized Experience</h4>
+                        <p>Enjoy a tailored dining experience with AI that learns your tastes and preferences over time.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="stat-item">
+                        <div class="stat-number">38</div>
+                        <p>Delicious Dishes</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-item">
+                        <div class="stat-number">5</div>
+                        <p>Food Categories</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-item">
+                        <div class="stat-number">24/7</div>
+                        <p>AI Support</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <p>Customer Satisfaction</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Preview -->
+    <section class="menu-preview">
+        <div class="container">
+            <h2 class="text-center mb-5">Our Menu Categories</h2>
+            <div class="row">
+                <div class="col-md-2">
+                    <div class="menu-item-preview">
+                        <i class="fas fa-pizza-slice fa-2x mb-3 text-primary"></i>
+                        <h6>Main Course</h6>
+                        <small>12 Items</small>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="menu-item-preview">
+                        <i class="fas fa-drumstick-bite fa-2x mb-3 text-warning"></i>
+                        <h6>Appetizers</h6>
+                        <small>6 Items</small>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="menu-item-preview">
+                        <i class="fas fa-leaf fa-2x mb-3 text-success"></i>
+                        <h6>Salads</h6>
+                        <small>6 Items</small>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="menu-item-preview">
+                        <i class="fas fa-wine-glass fa-2x mb-3 text-info"></i>
+                        <h6>Drinks</h6>
+                        <small>8 Items</small>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="menu-item-preview">
+                        <i class="fas fa-ice-cream fa-2x mb-3 text-danger"></i>
+                        <h6>Desserts</h6>
+                        <small>6 Items</small>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="menu-item-preview">
+                        <i class="fas fa-robot fa-2x mb-3 text-secondary"></i>
+                        <h6>AI Specials</h6>
+                        <small>Dynamic</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Features Highlight -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">AI-Powered Features</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5><i class="fas fa-magic me-2 text-primary"></i>Smart Recommendations</h5>
+                            <p>Our AI analyzes your preferences and suggests dishes you'll love based on your ordering history and similar customer choices.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5><i class="fas fa-chart-bar me-2 text-success"></i>Trending Analysis</h5>
+                            <p>Discover what's popular right now with real-time analytics and trending dish recommendations.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mt-3">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5><i class="fas fa-comments me-2 text-info"></i>Sentiment Analysis</h5>
+                            <p>Share your feedback and our AI will analyze your sentiment to continuously improve our service.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mt-3">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5><i class="fas fa-crystal-ball me-2 text-warning"></i>Predictive Ordering</h5>
+                            <p>Our AI predicts what you might want to order next based on your patterns and preferences.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+        <div class="container text-center">
+            <h2 class="mb-4">Ready to Experience AI-Powered Dining?</h2>
+            <p class="lead mb-4">Join us for an unforgettable culinary journey enhanced by artificial intelligence</p>
+            <div>
+                <a href="/menu" class="cta-button" style="background: white; color: #667eea;">
+                    <i class="fas fa-utensils me-2"></i>
+                    Explore Menu
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5><i class="fas fa-utensils me-2"></i>AI Restaurant</h5>
+                    <p>Experience the future of dining with AI-powered recommendations and personalized service.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="/menu" class="text-light">Menu</a></li>
+                        <li><a href="/select-items" class="text-light">Select Items</a></li>
+                        <li><a href="/feedback" class="text-light">Feedback</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>AI Features</h5>
+                    <ul class="list-unstyled">
+                        <li><span class="ai-badge">Smart Recommendations</span></li>
+                        <li><span class="ai-badge">Sentiment Analysis</span></li>
+                        <li><span class="ai-badge">Predictive Analytics</span></li>
+                        <li><span class="ai-badge">Personalized Experience</span></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p>&copy; 2024 AI Restaurant. Powered by Artificial Intelligence.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html> 

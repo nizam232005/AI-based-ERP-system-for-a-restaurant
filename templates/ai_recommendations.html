@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Recommendations</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        .ai-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .recommendation-item {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 4px solid #007bff;
+        }
+        .content-based {
+            border-left-color: #28a745;
+        }
+        .collaborative {
+            border-left-color: #ffc107;
+        }
+        .personalized {
+            border-left-color: #dc3545;
+        }
+        .prediction {
+            border-left-color: #6f42c1;
+        }
+        .ai-badge {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+        }
+    </style>
+</head>
+<body>
+<div class="container mt-4">
+    <h1>🤖 AI-Powered Recommendations</h1>
+    
+    <!-- Next Order Prediction -->
+    {% if next_order %}
+    <div class="ai-card">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h4>🔮 Next Order Prediction</h4>
+                <h5>{{ next_order.item.name }}</h5>
+                <p class="mb-1">Confidence: {{ "%.1f"|format(next_order.confidence * 100) }}%</p>
+                <small>{{ next_order.reason }}</small>
+            </div>
+            <span class="ai-badge">Prediction</span>
+        </div>
+    </div>
+    {% endif %}
+    
+    <!-- Content-Based Recommendations -->
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">📊 Content-Based Filtering</h4>
+                    <small>Based on item similarities (ingredients, tags, categories)</small>
+                </div>
+                <div class="card-body">
+                    {% if content_based %}
+                        {% for item in content_based %}
+                        <div class="recommendation-item content-based">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-1">{{ item.name }}</h6>
+                                    <small class="text-muted">{{ item.category }} - ${{ item.price }}</small>
+                                    <br><small class="text-success">Similarity Score: {{ item.similarity_score }}</small>
+                                </div>
+                                <span class="badge bg-success">Content</span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <p class="text-muted">No content-based recommendations available yet.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <!-- Collaborative Filtering -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-warning text-dark">
+                    <h4 class="mb-0">👥 Collaborative Filtering</h4>
+                    <small>"Users who ordered X also ordered Y"</small>
+                </div>
+                <div class="card-body">
+                    {% if collaborative %}
+                        {% for item in collaborative %}
+                        <div class="recommendation-item collaborative">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-1">{{ item.name }}</h6>
+                                    <small class="text-muted">{{ item.category }} - ${{ item.price }}</small>
+                                    <br><small class="text-warning">Collaborative Score: {{ item.collaborative_score }}</small>
+                                </div>
+                                <span class="badge bg-warning text-dark">Collaborative</span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <p class="text-muted">No collaborative filtering recommendations available yet.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Personalized Recommendations -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">🎯 Personalized Recommendations</h4>
+                    <small>Hybrid AI system combining multiple approaches</small>
+                </div>
+                <div class="card-body">
+                    {% if personalized %}
+                        <div class="row">
+                            {% for item in personalized %}
+                            <div class="col-md-6 col-lg-4 mb-3">
+                                <div class="recommendation-item personalized">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="mb-1">{{ item.name }}</h6>
+                                            <small class="text-muted">{{ item.category }} - ${{ item.price }}</small>
+                                            {% if item.similarity_score %}
+                                            <br><small class="text-success">Similarity: {{ item.similarity_score }}</small>
+                                            {% endif %}
+                                            {% if item.collaborative_score %}
+                                            <br><small class="text-warning">Collaborative: {{ item.collaborative_score }}</small>
+                                            {% endif %}
+                                        </div>
+                                        <span class="badge bg-danger">Personalized</span>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="text-muted">No personalized recommendations available yet. Place some orders to get started!</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- AI Explanation -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">🧠 How AI Recommendations Work</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>Content-Based Filtering</h5>
+                            <p>Analyzes item features like ingredients, tags, and categories to find similar items. Uses TF-IDF vectors and cosine similarity.</p>
+                            <ul>
+                                <li>Ingredient similarity</li>
+                                <li>Category matching</li>
+                                <li>Tag-based recommendations</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Collaborative Filtering</h5>
+                            <p>Finds users with similar preferences and recommends items they liked. Uses Jaccard similarity and user-item matrices.</p>
+                            <ul>
+                                <li>User similarity analysis</li>
+                                <li>Pattern recognition</li>
+                                <li>Social recommendations</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <h5>Personalized Recommendations</h5>
+                            <p>Combines multiple AI approaches to create the best recommendations for each individual user.</p>
+                            <ul>
+                                <li>Hybrid approach</li>
+                                <li>User behavior analysis</li>
+                                <li>Adaptive learning</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Predictive Analytics</h5>
+                            <p>Uses machine learning to predict what users might order next based on their ordering patterns.</p>
+                            <ul>
+                                <li>Sequence analysis</li>
+                                <li>Pattern prediction</li>
+                                <li>Confidence scoring</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="mt-4">
+        <a href="/menu" class="btn btn-primary">Back to Menu</a>
+        <a href="/ai-analytics" class="btn btn-info">AI Analytics</a>
+        <a href="/order" class="btn btn-success">Place Order</a>
+    </div>
+</div>
+</body>
+</html> 

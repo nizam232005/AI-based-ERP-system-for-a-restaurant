@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Select Items</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .popular-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .popular-badge {
+            background: #ff6b6b;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            margin-left: 10px;
+        }
+        .menu-item-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            border: 1px solid #e9ecef;
+        }
+        .menu-item-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+        .menu-item-card.selected {
+            border-color: #28a745;
+            background: linear-gradient(135deg, #f8fff9 0%, #e8f5e8 100%);
+        }
+        .category-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .quantity-btn {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: none;
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .quantity-btn:hover {
+            background: #5a6fd8;
+            transform: scale(1.1);
+        }
+        .quantity-input {
+            width: 60px;
+            text-align: center;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 5px;
+            font-weight: bold;
+        }
+        .price-tag {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        .item-total {
+            font-weight: bold;
+            color: #28a745;
+            font-size: 1.1em;
+        }
+        .floating-cart {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+        .cart-badge {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #ff6b6b;
+            color: white;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="bg-light">
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1><i class="fas fa-utensils me-2"></i>Select Your Items</h1>
+        <a href="/menu" class="btn btn-outline-primary">
+            <i class="fas fa-arrow-left me-2"></i>Back to Menu
+        </a>
+    </div>
+    
+    <form method="POST" id="selectForm">
+        <!-- Today's Top Sales Section -->
+        {% if popular_items %}
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🔥 Today's Top Sales</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% for item in popular_items %}
+                    <div class="col-md-6 col-lg-4 mb-3">
+                        <div class="popular-item">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-1">{{ item.name }}</h6>
+                                    <small>{{ item.category }}</small>
+                                </div>
+                                <span class="popular-badge">{{ item.order_count }} orders</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        
+        <!-- AI-Powered Personalized Recommendations -->
+        {% if ai_recommendations %}
+        <div class="card mb-4">
+            <div class="card-header bg-warning text-dark">
+                <h4 class="mb-0">🤖 AI Recommendations for You</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% for item in ai_recommendations %}
+                    <div class="col-md-6 col-lg-4 mb-3">
+                        <div class="popular-item" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-1">{{ item.name }}</h6>
+                                    <small>{{ item.category }}</small>
+                                    {% if item.similarity_score %}
+                                    <br><small class="text-muted">Similarity: {{ item.similarity_score }}</small>
+                                    {% endif %}
+                                    {% if item.collaborative_score %}
+                                    <br><small class="text-muted">Collaborative: {{ item.collaborative_score }}</small>
+                                    {% endif %}
+                                </div>
+                                <span class="popular-badge" style="background: #ffc107; color: #000;">AI Pick</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        
+        <!-- Category Navigation -->
+        <div class="mb-4">
+            <h5>Categories:</h5>
+            {% for cat in categories %}
+                <a href="#{{ cat.lower().replace(' ', '-') }}" class="btn btn-outline-primary btn-sm me-2 mb-2">{{ cat }}</a>
+            {% endfor %}
+        </div>
+        
+        <!-- Menu Items by Category -->
+        {% for category in categories %}
+        <div class="category-header" id="{{ category.lower().replace(' ', '-') }}">
+            <h3>{{ category }}</h3>
+        </div>
+        <div class="row">
+            {% for item in menu %}
+                {% if item.category == category %}
+                <div class="col-md-6 col-lg-4 mb-3">
+                    <div class="menu-item-card" id="item-{{ item.id }}">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div class="flex-grow-1">
+                                <h5 class="mb-2">{{ item.name }}</h5>
+                                <p class="text-muted mb-2">{{ item.category }}</p>
+                                <div class="mb-2">
+                                    {% for tag in item.tags[:3] %}
+                                    <span class="badge bg-light text-dark me-1">{{ tag }}</span>
+                                    {% endfor %}
+                                </div>
+                                <small class="text-muted">
+                                    <i class="fas fa-fire me-1"></i>{{ item.calories }} calories
+                                </small>
+                            </div>
+                            <div class="price-tag">
+                                ${{ "%.2f"|format(item.price) }}
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="quantity-control">
+                                <button type="button" class="quantity-btn" onclick="decreaseQuantity({{ item.id }})">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <input type="number" 
+                                       class="quantity-input" 
+                                       id="qty_{{ item.id }}" 
+                                       name="qty_{{ item.id }}" 
+                                       value="0" 
+                                       min="0" 
+                                       max="10"
+                                       onchange="updateItemTotal({{ item.id }})">
+                                <button type="button" class="quantity-btn" onclick="increaseQuantity({{ item.id }})">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                            <div class="item-total" id="total_{{ item.id }}">
+                                $0.00
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+        {% endfor %}
+        
+        <div class="text-center mt-5 mb-5">
+            <button type="submit" class="btn btn-success btn-lg" id="submit-btn" disabled>
+                <i class="fas fa-check me-2"></i>Continue to Order Summary
+            </button>
+        </div>
+    </form>
+</div>
+
+<!-- Floating Cart Button -->
+<div class="floating-cart">
+    <button class="btn btn-primary btn-lg rounded-circle" onclick="checkSelection()" id="cart-btn" disabled>
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-badge" id="cart-count">0</span>
+    </button>
+</div>
+
+<script>
+    const menuData = {{ menu|tojson }};
+</script>
+
+<script>
+function increaseQuantity(itemId) {
+    const input = document.getElementById(`qty_${itemId}`);
+    const currentValue = parseInt(input.value) || 0;
+    if (currentValue < 10) {
+        input.value = currentValue + 1;
+        updateItemTotal(itemId);
+        updateCardStyle(itemId);
+        updateCartStatus();
+    }
+}
+
+function decreaseQuantity(itemId) {
+    const input = document.getElementById(`qty_${itemId}`);
+    const currentValue = parseInt(input.value) || 0;
+    if (currentValue > 0) {
+        input.value = currentValue - 1;
+        updateItemTotal(itemId);
+        updateCardStyle(itemId);
+        updateCartStatus();
+    }
+}
+
+function updateItemTotal(itemId) {
+    const quantity = parseInt(document.getElementById(`qty_${itemId}`).value) || 0;
+    const item = menuData.find(item => item.id === itemId);
+    const price = item ? item.price : 0;
+    const total = quantity * price;
+    document.getElementById(`total_${itemId}`).textContent = `$${total.toFixed(2)}`;
+}
+
+function updateCardStyle(itemId) {
+    const card = document.getElementById(`item-${itemId}`);
+    const quantity = parseInt(document.getElementById(`qty_${itemId}`).value) || 0;
+    
+    if (quantity > 0) {
+        card.classList.add('selected');
+    } else {
+        card.classList.remove('selected');
+    }
+}
+
+function updateCartStatus() {
+    const inputs = document.querySelectorAll('input[type="number"]');
+    let totalItems = 0;
+    let hasItems = false;
+    
+    inputs.forEach(input => {
+        const quantity = parseInt(input.value) || 0;
+        totalItems += quantity;
+        if (quantity > 0) {
+            hasItems = true;
+        }
+    });
+    
+    document.getElementById('cart-count').textContent = totalItems;
+    document.getElementById('submit-btn').disabled = !hasItems;
+    document.getElementById('cart-btn').disabled = !hasItems;
+}
+
+function checkSelection() {
+    const inputs = document.querySelectorAll('input[type="number"]');
+    let hasItems = false;
+    
+    inputs.forEach(input => {
+        const quantity = parseInt(input.value) || 0;
+        if (quantity > 0) {
+            hasItems = true;
+        }
+    });
+    
+    if (hasItems) {
+        document.getElementById('selectForm').submit();
+    } else {
+        alert('Please select at least one item before continuing.');
+    }
+}
+
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', function() {
+    updateCartStatus();
+    
+    // Add event listeners to all quantity inputs
+    const inputs = document.querySelectorAll('input[type="number"]');
+    inputs.forEach(input => {
+        input.addEventListener('change', function() {
+            const itemId = this.id.replace('qty_', '');
+            updateItemTotal(itemId);
+            updateCardStyle(itemId);
+            updateCartStatus();
+        });
+    });
+});
+</script>
+</body>
+</html> 

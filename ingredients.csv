@@ -1,0 +1,71 @@
+ingredient,stock,restock_threshold,unit
+cheese,700,200,grams
+tomato,1000,150,grams
+dough,1000,100,grams
+basil,1000,50,grams
+pepperoni,1000,100,grams
+bbq sauce,1000,50,grams
+chicken,600,100,grams
+onion,1000,50,grams
+beef,1000,150,grams
+bun,1000,100,grams
+lettuce,1000,50,grams
+mayo,1000,50,grams
+eggs,900,50,grams
+bacon,1000,50,grams
+black pepper,1000,20,grams
+pasta,1000,200,grams
+cream,1000,50,grams
+butter,600,50,grams
+parsley,1000,20,grams
+salmon,1000,50,grams
+lemon,1000,20,grams
+herbs,1000,20,grams
+olive oil,1000,50,grams
+yogurt,1000,20,grams
+spices,1000,20,grams
+vegetables,1000,100,grams
+soy sauce,1000,20,grams
+ginger,1000,10,grams
+garlic,1000,20,grams
+mozzarella,900,50,grams
+breadcrumbs,900,20,grams
+marinara,900,20,grams
+bread,1000,50,grams
+croutons,1000,20,grams
+parmesan,1000,20,grams
+caesar dressing,1000,20,grams
+cucumber,1000,20,grams
+olives,1000,20,grams
+feta,1000,20,grams
+quinoa,1000,20,grams
+chickpeas,1000,20,grams
+soda,1000,50,grams
+sugar,900,50,grams
+caffeine,1000,20,grams
+orange,1000,20,grams
+apple,1000,20,grams
+tea,1000,20,grams
+coffee beans,1000,20,grams
+milk,1000,50,grams
+marshmallows,1000,20,grams
+chocolate,900,50,grams
+flour,900,50,grams
+graham crackers,1000,20,grams
+cream cheese,1000,20,grams
+vanilla,1000,10,grams
+ladyfingers,1000,20,grams
+cocoa,1000,20,grams
+apples,1000,20,grams
+pastry,1000,20,grams
+cinnamon,1000,10,grams
+nuts,1000,20,grams
+tortilla chips,700,20,grams
+jalapenos,700,10,grams
+sour cream,700,20,grams
+rice paper,1000,20,grams
+dipping sauce,1000,20,grams
+carrots,1000,20,grams
+avocado,1000,10,grams
+peanuts,1000,10,grams
+sesame dressing,1000,20,grams 

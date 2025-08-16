@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Bill</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .bill-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        .bill-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .bill-body {
+            padding: 30px;
+        }
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .order-item:last-child {
+            border-bottom: none;
+        }
+        .item-details {
+            flex-grow: 1;
+        }
+        .item-name {
+            font-weight: bold;
+            color: #333;
+        }
+        .item-quantity {
+            color: #666;
+            font-size: 0.9em;
+        }
+        .item-price {
+            font-weight: bold;
+            color: #667eea;
+        }
+        .total-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        .suggestion-card {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid #17a2b8;
+        }
+        .ai-badge {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            margin-left: 10px;
+        }
+        .print-button {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border: none;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .print-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-light">
+<div class="container mt-4">
+    <div class="bill-container">
+        <!-- Bill Header -->
+        <div class="bill-header">
+            <h1><i class="fas fa-utensils me-2"></i>AI Restaurant</h1>
+            <p class="mb-0">Thank you for your order!</p>
+            <small>Order #{{ order.order_id }} | Table {{ order.table }}</small>
+        </div>
+        
+        <!-- Bill Body -->
+        <div class="bill-body">
+            <!-- Order Details -->
+            <div class="mb-4">
+                <h4><i class="fas fa-receipt me-2"></i>Your Order</h4>
+                <p class="text-muted mb-3">Order placed at: {{ order.timestamp.strftime('%B %d, %Y at %I:%M %p') if order.timestamp else 'Just now' }}</p>
+                
+                {% for item in order['items'] %}
+                <div class="order-item">
+                    <div class="item-details">
+                        <div class="item-name">{{ item.name }}</div>
+                        <div class="item-quantity">Quantity: {{ item.qty }}</div>
+                    </div>
+                    <div class="item-price">
+                        ${{ "%.2f"|format(item.price * item.qty) }}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <!-- Total -->
+            <div class="total-section">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0">Total Amount:</h4>
+                    <h3 class="mb-0 text-primary">${{ "%.2f"|format(total) }}</h3>
+                </div>
+            </div>
+            
+            <!-- AI Suggestions -->
+            {% if suggestions %}
+            <div class="mt-4">
+                <h5><i class="fas fa-lightbulb me-2"></i>AI Suggestions</h5>
+                {% for suggestion in suggestions %}
+                <div class="suggestion-card">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-robot me-2"></i>
+                        <div class="flex-grow-1">
+                            {{ suggestion }}
+                        </div>
+                        <span class="ai-badge">AI</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            
+            <!-- Action Buttons -->
+            <div class="text-center mt-4">
+                <button onclick="window.print()" class="print-button me-3">
+                    <i class="fas fa-print me-2"></i>Print Bill
+                </button>
+                <a href="/menu" class="btn btn-outline-primary me-3">
+                    <i class="fas fa-utensils me-2"></i>Order More
+                </a>
+                <a href="/feedback" class="btn btn-outline-success">
+                    <i class="fas fa-comment me-2"></i>Give Feedback
+                </a>
+                <a href="/finish-meal/{{ order.order_id }}" class="btn btn-success me-3">
+                    <i class="fas fa-check me-2"></i>Finish Meal
+                </a>
+            </div>
+            
+            <!-- Additional Info -->
+            <div class="mt-4 text-center">
+                <small class="text-muted">
+                    <i class="fas fa-info-circle me-1"></i>
+                    Your order will be prepared fresh and served to your table shortly.
+                    <br>Thank you for choosing AI Restaurant!
+                </small>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Navigation -->
+    <div class="text-center mt-4">
+        <a href="/" class="btn btn-outline-secondary">
+            <i class="fas fa-home me-2"></i>Back to Home
+        </a>
+        <a href="/ai-analytics" class="btn btn-outline-info ms-2">
+            <i class="fas fa-chart-bar me-2"></i>View Analytics
+        </a>
+    </div>
+</div>
+
+<script>
+// Add print functionality
+function printBill() {
+    window.print();
+}
+
+// Add some interactive features
+document.addEventListener('DOMContentLoaded', function() {
+    // Add animation to the bill container
+    const billContainer = document.querySelector('.bill-container');
+    billContainer.style.opacity = '0';
+    billContainer.style.transform = 'translateY(20px)';
+    
+    setTimeout(() => {
+        billContainer.style.transition = 'all 0.5s ease';
+        billContainer.style.opacity = '1';
+        billContainer.style.transform = 'translateY(0)';
+    }, 100);
+});
+</script>
+</body>
+</html> 

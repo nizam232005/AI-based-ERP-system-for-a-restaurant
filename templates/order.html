@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Place Order</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .menu-item-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        .menu-item-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            border-color: #667eea;
+        }
+        .menu-item-card.selected {
+            border-color: #28a745;
+            background: linear-gradient(135deg, #f8fff9 0%, #e8f5e8 100%);
+        }
+        .price-tag {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .quantity-btn {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: none;
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .quantity-btn:hover {
+            background: #5a6fd8;
+            transform: scale(1.1);
+        }
+        .quantity-input {
+            width: 60px;
+            text-align: center;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 5px;
+            font-weight: bold;
+        }
+        .category-section {
+            margin-bottom: 40px;
+        }
+        .category-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .item-tags {
+            margin: 10px 0;
+        }
+        .item-tag {
+            background: #e9ecef;
+            color: #495057;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            margin-right: 5px;
+            margin-bottom: 5px;
+            display: inline-block;
+        }
+        .order-summary {
+            position: sticky;
+            top: 20px;
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border: 2px solid #e9ecef;
+        }
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+        .total-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body class="bg-light">
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1><i class="fas fa-shopping-cart me-2"></i>Place Your Order</h1>
+        <a href="/menu" class="btn btn-outline-primary">
+            <i class="fas fa-arrow-left me-2"></i>Back to Menu
+        </a>
+    </div>
+    
+    <form method="POST" id="orderForm">
+        <div class="row">
+            <!-- Menu Items -->
+            <div class="col-lg-8">
+                <!-- Table Selection -->
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="fas fa-table me-2"></i>Table Selection</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label for="table" class="form-label">Select Your Table:</label>
+                                <select class="form-select" id="table" name="table" required>
+                                    <option value="">Choose a table...</option>
+                                    <option value="1">Table 1</option>
+                                    <option value="2">Table 2</option>
+                                    <option value="3">Table 3</option>
+                                    <option value="4">Table 4</option>
+                                    <option value="5">Table 5</option>
+                                    <option value="6">Table 6</option>
+                                    <option value="7">Table 7</option>
+                                    <option value="8">Table 8</option>
+                                    <option value="9">Table 9</option>
+                                    <option value="10">Table 10</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Order Time:</label>
+                                <p class="text-muted mb-0">Current time</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Menu Items by Category -->
+                {% set categories = menu|groupby('category') %}
+                {% for category, items in categories %}
+                <div class="category-section">
+                    <div class="category-header">
+                        <h3>{{ category }}</h3>
+                        <small>{{ items|length }} items available</small>
+                    </div>
+                    
+                    <div class="row">
+                        {% for item in items %}
+                        <div class="col-md-6 mb-3">
+                            <div class="menu-item-card" id="item-{{ item.id }}">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div class="flex-grow-1">
+                                        <h5 class="mb-2">{{ item.name }}</h5>
+                                        <div class="item-tags">
+                                            {% for tag in item.tags[:3] %}
+                                            <span class="item-tag">{{ tag }}</span>
+                                            {% endfor %}
+                                        </div>
+                                        <small class="text-muted">
+                                            <i class="fas fa-fire me-1"></i>{{ item.calories }} calories
+                                        </small>
+                                    </div>
+                                    <div class="price-tag">
+                                        ${{ "%.2f"|format(item.price) }}
+                                    </div>
+                                </div>
+                                
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="quantity-control">
+                                        <button type="button" class="quantity-btn" onclick="decreaseQuantity({{ item.id }})">
+                                            <i class="fas fa-minus"></i>
+                                        </button>
+                                        <input type="number" 
+                                               class="quantity-input" 
+                                               id="qty_{{ item.id }}" 
+                                               name="qty_{{ item.id }}" 
+                                               value="0" 
+                                               min="0" 
+                                               max="10"
+                                               onchange="updateSummary()">
+                                        <button type="button" class="quantity-btn" onclick="increaseQuantity({{ item.id }})">
+                                            <i class="fas fa-plus"></i>
+                                        </button>
+                                    </div>
+                                    <div class="item-total" id="total_{{ item.id }}">
+                                        $0.00
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <!-- Order Summary -->
+            <div class="col-lg-4">
+                <div class="order-summary">
+                    <h4 class="mb-3"><i class="fas fa-receipt me-2"></i>Order Summary</h4>
+                    
+                    <div id="summary-items">
+                        <p class="text-muted text-center">No items selected yet</p>
+                    </div>
+                    
+                    <div class="total-section">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">Total:</h5>
+                            <h4 class="mb-0" id="grand-total">$0.00</h4>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-3">
+                        <button type="submit" class="btn btn-success btn-lg w-100" id="submit-btn" disabled>
+                            <i class="fas fa-check me-2"></i>Place Order
+                        </button>
+                    </div>
+                    
+                    <div class="mt-3">
+                        <small class="text-muted">
+                            <i class="fas fa-info-circle me-1"></i>
+                            Your order will be prepared fresh and served to your table.
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<script>
+function increaseQuantity(itemId) {
+    const input = document.getElementById(`qty_${itemId}`);
+    const currentValue = parseInt(input.value) || 0;
+    if (currentValue < 10) {
+        input.value = currentValue + 1;
+        updateItemTotal(itemId);
+        updateSummary();
+        updateCardStyle(itemId);
+    }
+}
+
+function decreaseQuantity(itemId) {
+    const input = document.getElementById(`qty_${itemId}`);
+    const currentValue = parseInt(input.value) || 0;
+    if (currentValue > 0) {
+        input.value = currentValue - 1;
+        updateItemTotal(itemId);
+        updateSummary();
+        updateCardStyle(itemId);
+    }
+}
+
+function updateItemTotal(itemId) {
+    const quantity = parseInt(document.getElementById(`qty_${itemId}`).value) || 0;
+    const price = parseFloat('{{ menu|tojson }}'.find(item => item.id === itemId)?.price || 0);
+    const total = quantity * price;
+    document.getElementById(`total_${itemId}`).textContent = `$${total.toFixed(2)}`;
+}
+
+function updateCardStyle(itemId) {
+    const card = document.getElementById(`item-${itemId}`);
+    const quantity = parseInt(document.getElementById(`qty_${itemId}`).value) || 0;
+    
+    if (quantity > 0) {
+        card.classList.add('selected');
+    } else {
+        card.classList.remove('selected');
+    }
+}
+
+function updateSummary() {
+    const summaryContainer = document.getElementById('summary-items');
+    const submitBtn = document.getElementById('submit-btn');
+    let total = 0;
+    let itemCount = 0;
+    let summaryHTML = '';
+    
+    // Get all menu items from the page
+    const menuItems = {{ menu|tojson }};
+    
+    menuItems.forEach(item => {
+        const quantity = parseInt(document.getElementById(`qty_${item.id}`).value) || 0;
+        if (quantity > 0) {
+            const itemTotal = quantity * item.price;
+            total += itemTotal;
+            itemCount += quantity;
+            
+            summaryHTML += `
+                <div class="summary-item">
+                    <div>
+                        <strong>${item.name}</strong>
+                        <br><small class="text-muted">Qty: ${quantity} × $${item.price.toFixed(2)}</small>
+                    </div>
+                    <div class="text-end">
+                        <strong>$${itemTotal.toFixed(2)}</strong>
+                    </div>
+                </div>
+            `;
+        }
+    });
+    
+    if (itemCount === 0) {
+        summaryHTML = '<p class="text-muted text-center">No items selected yet</p>';
+        submitBtn.disabled = true;
+    } else {
+        submitBtn.disabled = false;
+    }
+    
+    summaryContainer.innerHTML = summaryHTML;
+    document.getElementById('grand-total').textContent = `$${total.toFixed(2)}`;
+}
+
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', function() {
+    updateSummary();
+    
+    // Add event listeners to all quantity inputs
+    const inputs = document.querySelectorAll('input[type="number"]');
+    inputs.forEach(input => {
+        input.addEventListener('change', function() {
+            const itemId = this.id.replace('qty_', '');
+            updateItemTotal(itemId);
+            updateSummary();
+            updateCardStyle(itemId);
+        });
+    });
+});
+</script>
+</body>
+</html> 
